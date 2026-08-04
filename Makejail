@@ -1,5 +1,6 @@
 ARG writefreely_from=ghcr.io/appjail-makejails/writefreely
 ARG writefreely_tag=latest
 
+OPTION container=boot
 OPTION overwrite=force
 OPTION from=${writefreely_from}:${writefreely_tag}
