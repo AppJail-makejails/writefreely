@@ -37,14 +37,11 @@ You can configure WriteFreely through environment variables in the build stage o
 
 ### Environment (OCI image)
 
-* `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
-* `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
-### Environment (stage: build)
-
 * `WRITEFREELY_MIGRATE` (default: `0`): Ignored when SQLite is used as database backend. If MySQL/MariaDB is used as database backend and this environment variable is set to `0`, database initialization is performed, as well as the creation of the user (with admin rights) and the creation of encryption and authentication keys, but when this environment variable is set to a number other than `0`, only migration is performed.
 * `WRITEFREELY_PASSWORD` (default: `writefreely`): Password for the WriteFreely user.
 * `WRITEFREELY_USERNAME` (default: `writefreely`): Name of the WriteFreely user.
-
+* `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
+* `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 
 ### Volumes
 
