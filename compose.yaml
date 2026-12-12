@@ -1,0 +1,55 @@
+services:
+  writefreely:
+    image: ghcr.io/appjail-makejails/writefreely:15.1
+    restart: unless-stopped
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - /containers/writefreely/data:/data
+    environment:
+      WRITEFREELY__APP__HOST: ""
+      WRITEFREELY_MIGRATE: "0"
+      WRITEFREELY_PASSWORD: writefreely
+      WRITEFREELY_USERNAME: writefreely
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Write Freely
+  description: WriteFreely is a clean, minimalist publishing platform made for writers. Start a blog, share knowledge within your organization, or build a community around the shared act of writing.
+  category: Productivity & Docs
+  upstream_url: https://github.com/writefreely/writefreely
+  web_url: https://writefreely.org
+  appjail: true
+  docs:
+    ports:
+      "8080": Web UI
+    volumes:
+      /data:
+        desc: Configuration, database, keys and site assets
+        level: primary
+    env:
+      WRITEFREELY__APP__HOST:
+        desc: Public URL of this blog, used for absolute links
+        type: public_url
+        level: options
+        optional: true
+      WRITEFREELY_MIGRATE:
+        desc: Ignored when SQLite is used as database backend. If MySQL/MariaDB is used as database backend and this environment variable is set to `0`, database initialization is performed, as well as the creation of the user (with admin rights) and the creation of encryption and authentication keys, but when this environment variable is set to a number other than `0`, only migration is performed.
+      WRITEFREELY_PASSWORD:
+        desc: Password for the WriteFreely user.
+        type: secret
+        level: primary
+        format: base64
+      WRITEFREELY_USERNAME:
+        desc: Name of the WriteFreely user.
+        level: primary
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced

@@ -37,6 +37,7 @@ You can configure WriteFreely through environment variables in the build stage o
 
 ### Environment (OCI image)
 
+* `WRITEFREELY__APP__HOST` (optional): Public URL of this blog, used for absolute links
 * `WRITEFREELY_MIGRATE` (default: `0`): Ignored when SQLite is used as database backend. If MySQL/MariaDB is used as database backend and this environment variable is set to `0`, database initialization is performed, as well as the creation of the user (with admin rights) and the creation of encryption and authentication keys, but when this environment variable is set to a number other than `0`, only migration is performed.
 * `WRITEFREELY_PASSWORD` (default: `writefreely`): Password for the WriteFreely user.
 * `WRITEFREELY_USERNAME` (default: `writefreely`): Name of the WriteFreely user.
