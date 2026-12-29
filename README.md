@@ -56,12 +56,12 @@ You can configure WriteFreely through environment variables in the build stage o
 ```yaml
 build:
   variants:
-    - tag: 15.1
+    - tag: 15.2
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
 ```
